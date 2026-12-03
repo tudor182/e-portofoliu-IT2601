@@ -1,0 +1,23 @@
+name: Import portfolio archive
+on:
+  push:
+    branches: [main]
+    paths: [E_portofoliu_Costanda_Tudor_IT2601.zip]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and extract original portfolio
+        run: |
+          echo '9c98433d3225cb5ff24b71286dc39bdd95498d92614567ae62713403ca4ecda8  E_portofoliu_Costanda_Tudor_IT2601.zip' | sha256sum -c -
+          unzip -o E_portofoliu_Costanda_Tudor_IT2601.zip
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- '*.html' assets README.md .nojekyll
+          git rm E_portofoliu_Costanda_Tudor_IT2601.zip
+          git commit -m 'Import complete original academic portfolio'
+          git push origin main
