@@ -1,0 +1,1 @@
+window.PORTOFOLIU = { googleSheetsUrl: "", googleFormsUrl: "" };
